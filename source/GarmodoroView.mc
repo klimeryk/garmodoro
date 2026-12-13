@@ -1,8 +1,6 @@
 using Toybox.WatchUi as Ui;
 using Toybox.Graphics as Gfx;
 using Toybox.System as System;
-using Toybox.Time;
-using Toybox.Time.Gregorian;
 
 import Toybox.Lang;
 
@@ -20,6 +18,9 @@ class GarmodoroView extends Ui.View {
 	hidden var readyLabelOffset as Float = 0.0;
 	hidden var minutesOffset as Float = 0.0;
 	hidden var timeOffset as Float = 0.0;
+
+	hidden var lastHour as Number = -1;
+	hidden var lastIs24Hour as Boolean = true;
 
 	function initialize() {
 		View.initialize();
@@ -53,6 +54,14 @@ class GarmodoroView extends Ui.View {
 	}
 
 	function onUpdate( dc ) {
+		var clockTime = System.getClockTime();
+		var is24Hour = System.getDeviceSettings().is24Hour;
+		if ( clockTime.hour != me.lastHour || is24Hour != me.lastIs24Hour ) {
+			needsClear = true;
+			me.lastHour = clockTime.hour;
+			me.lastIs24Hour = is24Hour;
+		}
+
 		if ( needsClear ) {
 			dc.setColor( Gfx.COLOR_BLACK, Gfx.COLOR_BLACK );
 			dc.clear();
@@ -86,7 +95,7 @@ class GarmodoroView extends Ui.View {
 		}
 
 		dc.setColor( Gfx.COLOR_LT_GRAY, Gfx.COLOR_BLACK );
-		dc.drawText( self.centerX, self.timeOffset, Gfx.FONT_NUMBER_MILD, self.getTime(), Gfx.TEXT_JUSTIFY_CENTER );
+		dc.drawText( me.centerX, me.timeOffset, Gfx.FONT_NUMBER_MILD, me.formatTime( clockTime, is24Hour ), Gfx.TEXT_JUSTIFY_CENTER );
 
 		needsClear = true;
 	}
@@ -102,9 +111,14 @@ class GarmodoroView extends Ui.View {
 	function onHide() {
 	}
 
-	function getTime() as String {
-		var today = Gregorian.info( Time.now(), Time.FORMAT_SHORT );
-		return me.formatAsDoubleDigit( today.hour ) + ":" + me.formatAsDoubleDigit( today.min );
+	hidden function formatTime( clockTime as System.ClockTime, is24Hour as Boolean ) as String {
+		var minute = ":" + me.formatAsDoubleDigit( clockTime.min );
+		if ( is24Hour ) {
+			return me.formatAsDoubleDigit( clockTime.hour ) + minute;
+		}
+
+		var hour = clockTime.hour % 12;
+		return ( hour == 0 ? 12 : hour ).toString() + minute;
 	}
 
 	function formatAsDoubleDigit(number as Number) as String {
