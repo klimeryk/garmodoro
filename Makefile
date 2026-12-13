@@ -45,4 +45,13 @@ clean:
 
 update-devices:
 	@./scripts/update_devices.sh manifest.xml $(SDK_HOME)/../../Devices/
+	@./scripts/update_launcher_icons.sh monkey.jungle manifest.xml $(SDK_HOME)/../../Devices/
+
+launcher-icon:
+	@test -n "$(SIZE)" || { echo "usage: make launcher-icon SIZE=WxH"; exit 1; }
+	@test ! -e launcher-icons/$(SIZE) || { echo "launcher-icons/$(SIZE) already exists"; exit 1; }
+	@mkdir -p launcher-icons/$(SIZE)
+	@magick launcher-icons/logo.png -resize $(SIZE) -background none -gravity center -extent $(SIZE) -strip PNG32:launcher-icons/$(SIZE)/launcher_icon.png
+	@cp resources/drawables/drawables.xml launcher-icons/$(SIZE)/
+	@echo "Created launcher-icons/$(SIZE)"
 

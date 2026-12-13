@@ -20,9 +20,19 @@ Pomodoro for Garmin devices using Connect IQ
 To run the project, you can either import the project into Eclipse the usual way. Or use the `Makefile`:
  * Edit `properties.mk` file and make sure the paths there are valid on your computer. Change the `DEVICE` variable if you want/need.
  * Run `make run` to build the project and run the Connect IQ simulator on the chosen `DEVICE`.
- * Run `make update-devices` to update `manifest.xml` with new devices. If a device has been tested and is not possible to support it (rare, but happens), its entry will be commented out and will remain that way on subsequent runs.
+ * Run `make update-devices` to update `manifest.xml` with new devices. If a device has been tested and is not possible to support it (rare, but happens), its entry will be commented out and will remain that way on subsequent runs. It also regenerates the launcher icon block in `monkey.jungle` (see below).
 
 See https://github.com/danielsiwiec/garmin-connect-seed for the full list of supported targets and variables.
+
+### Launcher icons
+
+Each launcher icon size is stored once, in `launcher-icons/<width>x<height>/`, generated from `launcher-icons/logo.png`. The default 40x40 icon is in `resources/drawables/`. `make update-devices` reads each device's icon size from the SDK (`launcherIcon` in the device's `compiler.json`) and adds the matching folder to that device's resource path in `monkey.jungle`. If a new device needs a size that doesn't exist yet, it prints the command to create it:
+
+```
+missing launcher-icons/62x62 (descentg1, edge1060): run make launcher-icon SIZE=62x62
+```
+
+`make launcher-icon SIZE=WxH` (needs ImageMagick 7, `magick`) never overwrites an existing size, so every device with that size shares the same file.
 
 ## Screenshots
 
