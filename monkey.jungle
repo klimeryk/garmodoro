@@ -16,6 +16,20 @@ fr920xt.excludeAnnotations = newPropertiesApi
 oregon7xx.excludeAnnotations = newPropertiesApi
 vivoactive.excludeAnnotations = newPropertiesApi
 
+# Devices where users confirmed optimizeRendering works: turn it on by default.
+fenix5s.resourcePath = $(fenix5s.resourcePath);optimize-rendering
+fenix6.resourcePath = $(fenix6.resourcePath);optimize-rendering
+fenix6pro.resourcePath = $(fenix6pro.resourcePath);optimize-rendering
+fenix6s.resourcePath = $(fenix6s.resourcePath);optimize-rendering
+fenix6spro.resourcePath = $(fenix6spro.resourcePath);optimize-rendering
+fenix6xpro.resourcePath = $(fenix6xpro.resourcePath);optimize-rendering
+fr255.resourcePath = $(fr255.resourcePath);optimize-rendering
+fr255m.resourcePath = $(fr255m.resourcePath);optimize-rendering
+fr255s.resourcePath = $(fr255s.resourcePath);optimize-rendering
+fr255sm.resourcePath = $(fr255sm.resourcePath);optimize-rendering
+venu441mm.resourcePath = $(venu441mm.resourcePath);optimize-rendering
+venu445mm.resourcePath = $(venu445mm.resourcePath);optimize-rendering
+
 # --- BEGIN GENERATED LAUNCHER ICONS ---
 approachs50.resourcePath = $(approachs50.resourcePath);launcher-icons/56x56
 approachs60.resourcePath = $(approachs60.resourcePath);launcher-icons/40x33
